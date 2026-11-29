@@ -90,7 +90,7 @@ botonComprobar.addEventListener("click", function() {
 
     if (respuesta === "CEREBRO") {
 
-        resultado.textContent = "¡Correcto! Has abierto la caja fuerte. Puedes pasar a la siguiente sala.";
+        resultado.textContent = "¡Correcto! Has abierto la caja fuerte. Coges la llave que hay dentro. Puedes pasar a la siguiente sala.";
         botonSiguienteSala.style.display = "inline-block"; //se activa el botón para ir a la siguiente sala
 
 
