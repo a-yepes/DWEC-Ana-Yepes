@@ -33,9 +33,106 @@ const pistaPrincipal = pistas.find(function(pista) {
     return pista.descripcion === "El codigo principal";
 });
 
-// Mostramos los resultados
+/* Comprobacion
 console.log("Pistas validas:", pistasValidas);
 console.log("Numeros:", numeros);
 console.log("Numeros ordenados:", numerosOrdenados);
-console.log("Pista principal:", pistaPrincipal);
+console.log("Pista principal:", pistaPrincipal);*/
+
+
+//MAP: para guardar las pistas del codigo (clave-valor). Controla el orden del codigo secreto
+const mapaPistas = new Map([
+    ["Primera posicion", 3],
+    ["Segunda posicion", 1],
+    ["Tercera posicion", 4],
+    ["Cuarta posicion", 2]
+]);
+
+/*Comprobacion
+console.log("Mapa de pistas:", mapaPistas);*/
+
+
+//SET: para guardar las pistas descubiertas (guarda los valores sin repetirlos)
+const pistasDescubiertas = new Set();
+
+// Añadimos pistas al Set
+pistasDescubiertas.add("El codigo tiene cuatro cifras");
+pistasDescubiertas.add("No se repiten numeros");
+pistasDescubiertas.add("El orden de los numeros importa");
+
+/*Comprobación: intentamos añadir una pista repetida
+pistasDescubiertas.add("No se repiten numeros");
+console.log("Pistas descubiertas:", pistasDescubiertas);*/
+
+//ARRAY.FROM(): convertimos las claves y los valores del map en array
+
+// claves
+const posiciones = Array.from(mapaPistas.keys()); //devuelve un array con las 4 posiciones
+
+// valores
+const valores = Array.from(mapaPistas.values()); //devuelve array con los numeros
+
+/*Comprobacion
+console.log("Posiciones:", posiciones);
+console.log("Valores:", valores);*/
+
+//DESESTRUCTURACION
+
+
+
+
+// Seleccionamos los elementos HTML
+const botonBuscar = document.getElementById("btnBuscar");
+const botonComprobar = document.getElementById("btnComprobar");
+
+const informacion = document.getElementById("informacion");
+const resultado = document.getElementById("resultado");
+
+const campoCodigo = document.getElementById("codigo");
+
+/// BOTON BUSCAR: Investigamos las pistas del ordenador
+botonBuscar.addEventListener("click", function() {
+
+    let texto = "PISTAS ENCONTRADAS:\n\n";
+
+    for (const pista of pistasValidas) {
+        texto = texto + pista.descripcion + ": " + pista.numero + "\n";
+    }
+
+    texto = texto + "\nNUMEROS ORDENADOS:\n"; //para añadir una cabecera
+    for (let i = 0; i < numerosOrdenados.length; i++) {
+        texto = texto + numerosOrdenados[i];
+        if (i < numerosOrdenados.length - 1) {// si no es el último elemento de la lista, añade una coma
+            texto = texto + ", "; 
+        }
+    }
+
+    texto = texto + "\n\nPISTA PRINCIPAL:\n";
+    texto = texto + (pistaPrincipal?.descripcion ?? "No encontrada"); //si pistaPrincipal existe, saca descirpcion. Si no, devuelve no encontrada
+
+    texto = texto + "\n\nPOSICIONES DEL MAP:\n";
+    for (let i = 0; i < posiciones.length; i++) {
+        texto = texto + posiciones[i];
+        if (i < posiciones.length - 1) {// si no es el último elemento del array, pone una coma
+            texto = texto + ", ";
+        }
+    }
+
+    texto = texto + "\n\nVALORES DEL MAP:\n";
+    for (let i = 0; i < valores.length; i++) {
+        texto = texto + valores[i];
+        if (i < valores.length - 1) {  //si no es el último elemento del array, pone una coma
+            texto = texto + ", ";
+        }
+    }
+
+    texto = texto + "\n\nPISTAS DESCUBIERTAS:\n";
+    const arrayPistasDescubiertas = Array.from(pistasDescubiertas); //crea un nuevo array a partir del set pistasDescubiertas
+    for (const pista of arrayPistasDescubiertas) {
+        texto = texto + pista + "\n";
+    }
+
+    informacion.textContent = texto;
+
+});
 
