@@ -4,8 +4,6 @@ otra con objetos anidados(LABORATORIO). Se usarán métodos de clonación de obj
 //Para abrir una caja fuerte: consultar datos del cientifico, investigar, copiar la ficha para sacar una pista y poner contraseña
 
 
-console.log("Bienvenido a la Sala 1");
-
 // Creamos el objeto del científico
 const cientifico = {
 
