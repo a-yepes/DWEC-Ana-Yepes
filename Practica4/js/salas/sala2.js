@@ -1,0 +1,2 @@
+/*Al menos tres métodos de Arrays. Un Map y Set para almacenar pistas. Se aplicará al menos una vez el operador spread. Se aplicará al menos una vez la desestructuración. 
+Se usará Array.from para convertir claves o valores a un Array*/
