@@ -77,6 +77,8 @@ console.log("Posiciones:", posiciones);
 console.log("Valores:", valores);*/
 
 //DESESTRUCTURACION
+const [primero, segundo, tercero, cuarto] = valores; //para separar los numeros
+const codigoCorrecto = [primero, segundo, tercero, cuarto].join(""); //unimos los números para crear el codigo solución
 
 
 
@@ -84,11 +86,11 @@ console.log("Valores:", valores);*/
 // Seleccionamos los elementos HTML
 const botonBuscar = document.getElementById("btnBuscar");
 const botonComprobar = document.getElementById("btnComprobar");
+const botonSiguienteSala = document.getElementById("btnSiguienteSala");
 
 const informacion = document.getElementById("informacion");
 const resultado = document.getElementById("resultado");
-
-const campoCodigo = document.getElementById("codigo");
+const codigo = document.getElementById("codigo");
 
 /// BOTON BUSCAR: Investigamos las pistas del ordenador
 botonBuscar.addEventListener("click", function() {
@@ -135,4 +137,35 @@ botonBuscar.addEventListener("click", function() {
     informacion.textContent = texto;
 
 });
+
+// BOTON COMPROBAR: Comprobamos el codigo de acceso
+botonComprobar.addEventListener("click", function() {
+
+    // Cogemos el codigo introducido por el jugador
+    const respuesta = codigo.value.trim();
+
+    // Comprobamos que el jugador ha escrito algo
+    if (respuesta === "") {
+
+        resultado.textContent = "Debes introducir un código.";
+
+    } else if (respuesta === codigoCorrecto) {
+
+        resultado.textContent = "¡Correcto! Has desbloqueado el ordenador. Puedes pasar a la siguiente sala.";
+
+
+    } else {
+
+        resultado.textContent =
+            "Código incorrecto. Sigue investigando las pistas.";
+
+    }
+
+});
+// BOTON SIGUIENTE SALA: Al pulsar el nuevo botón, vamos a la siguiente sala
+botonSiguienteSala.addEventListener("click", function() {
+    window.location.href = "sala3.html";
+});
+
+
 
