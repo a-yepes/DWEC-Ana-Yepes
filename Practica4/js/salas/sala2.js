@@ -1,7 +1,7 @@
 /*Al menos tres métodos de Arrays. Un Map y Set para almacenar pistas. Se aplicará al menos una vez el operador spread. Se aplicará al menos una vez la desestructuración. 
 Se usará Array.from para convertir claves o valores a un Array*/
 
-//Para desbloquear ordenador: consultar pistas, ordenar numeros y poner el código correcto
+//Para desbloquear ordenador: consultar pistas, ordenar numeros y poner el código correcto (3142)
 
 
 // Creamos un array con las pistas del ordenador
@@ -92,47 +92,26 @@ const informacion = document.getElementById("informacion");
 const resultado = document.getElementById("resultado");
 const codigo = document.getElementById("codigo");
 
-/// BOTON BUSCAR: Investigamos las pistas del ordenador
+// BOTON BUSCAR: Investigamos las pistas del ordenador
 botonBuscar.addEventListener("click", function() {
 
-    let texto = "PISTAS ENCONTRADAS:\n\n";
+    let texto = "MENSAJE ENCONTRADO EN EL ORDENADOR\n\n";
 
-    for (const pista of pistasValidas) {
-        texto = texto + pista.descripcion + ": " + pista.numero + "\n";
-    }
+    texto = texto + "El científico ha dejado un mensaje para poder desbloquear el sistema.\n\n";
 
-    texto = texto + "\nNUMEROS ORDENADOS:\n"; //para añadir una cabecera
-    for (let i = 0; i < numerosOrdenados.length; i++) {
-        texto = texto + numerosOrdenados[i];
-        if (i < numerosOrdenados.length - 1) {// si no es el último elemento de la lista, añade una coma
-            texto = texto + ", "; 
-        }
-    }
+    texto = texto + "PISTA 1: El código tiene cuatro cifras.\n";
+    texto = texto + "PISTA 2: Las cifras son: " + numerosOrdenados.join(", ") + ".\n";
+    texto = texto + "PISTA 3: No se repite ningún número.\n";
+    texto = texto + "PISTA 4: El orden de las cifras es muy importante.\n\n";
 
-    texto = texto + "\n\nPISTA PRINCIPAL:\n";
-    texto = texto + (pistaPrincipal?.descripcion ?? "No encontrada"); //si pistaPrincipal existe, saca descirpcion. Si no, devuelve no encontrada
+    texto = texto + "NOTA DEL CIENTÍFICO:\n";
+    texto = texto + "He guardado las posiciones del código en el sistema:\n\n";
 
-    texto = texto + "\n\nPOSICIONES DEL MAP:\n";
     for (let i = 0; i < posiciones.length; i++) {
-        texto = texto + posiciones[i];
-        if (i < posiciones.length - 1) {// si no es el último elemento del array, pone una coma
-            texto = texto + ", ";
-        }
+        texto = texto + posiciones[i] + ": " + valores[i] + "\n";
     }
 
-    texto = texto + "\n\nVALORES DEL MAP:\n";
-    for (let i = 0; i < valores.length; i++) {
-        texto = texto + valores[i];
-        if (i < valores.length - 1) {  //si no es el último elemento del array, pone una coma
-            texto = texto + ", ";
-        }
-    }
-
-    texto = texto + "\n\nPISTAS DESCUBIERTAS:\n";
-    const arrayPistasDescubiertas = Array.from(pistasDescubiertas); //crea un nuevo array a partir del set pistasDescubiertas
-    for (const pista of arrayPistasDescubiertas) {
-        texto = texto + pista + "\n";
-    }
+    texto = texto + "\nDescifra el código para desbloquear el ordenador.";
 
     informacion.textContent = texto;
 
@@ -144,20 +123,15 @@ botonComprobar.addEventListener("click", function() {
     // Cogemos el codigo introducido por el jugador
     const respuesta = codigo.value.trim();
 
-    // Comprobamos que el jugador ha escrito algo
+    // Comprobamos que ha escrito algo
     if (respuesta === "") {
-
         resultado.textContent = "Debes introducir un código.";
 
     } else if (respuesta === codigoCorrecto) {
-
         resultado.textContent = "¡Correcto! Has desbloqueado el ordenador. Puedes pasar a la siguiente sala.";
 
-
     } else {
-
-        resultado.textContent =
-            "Código incorrecto. Sigue investigando las pistas.";
+        resultado.textContent = "Código incorrecto. Sigue investigando las pistas.";
 
     }
 
