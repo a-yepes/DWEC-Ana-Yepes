@@ -82,7 +82,6 @@ const codigoCorrecto = [primero, segundo, tercero, cuarto].join(""); //unimos lo
 
 
 
-
 // Seleccionamos los elementos HTML
 const botonBuscar = document.getElementById("btnBuscar");
 const botonComprobar = document.getElementById("btnComprobar");
@@ -97,7 +96,7 @@ botonBuscar.addEventListener("click", function() {
 
     let texto = "MENSAJE ENCONTRADO EN EL ORDENADOR\n\n";
 
-    texto = texto + "El científico ha dejado un mensaje para poder desbloquear el sistema.\n\n";
+    texto = texto + "Mensaje para poder desbloquear el sistema.\n\n";
 
     texto = texto + "PISTA 1: El código tiene cuatro cifras.\n";
     texto = texto + "PISTA 2: Las cifras son: " + numerosOrdenados.join(", ") + ".\n";
@@ -105,7 +104,7 @@ botonBuscar.addEventListener("click", function() {
     texto = texto + "PISTA 4: El orden de las cifras es muy importante.\n\n";
 
     texto = texto + "NOTA DEL CIENTÍFICO:\n";
-    texto = texto + "He guardado las posiciones del código en el sistema:\n\n";
+    texto = texto + "Por si algún día se me olvida: he guardado las posiciones del código en el sistema:\n\n";
 
     for (let i = 0; i < posiciones.length; i++) {
         texto = texto + posiciones[i] + ": " + valores[i] + "\n";
