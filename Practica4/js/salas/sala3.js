@@ -1,0 +1,1 @@
+/*clase con herencia, propuedades o metodos privados y estaticos.Todas las clases se guardarán en modulos y se importaran.*/
