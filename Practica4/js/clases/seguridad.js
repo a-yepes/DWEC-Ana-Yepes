@@ -1,4 +1,4 @@
-import { Cientifico } from "../cientifico.js"; //para usar la clase cientifico
+import { Cientifico } from "./Cientifico.js"; //para usar la clase cientifico
 
 // Creamos la clase Seguridad, que hereda de Cientifico
 export class Seguridad extends Cientifico {
