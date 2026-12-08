@@ -30,3 +30,38 @@ console.log(Cientifico.comprobarAcceso(3)); // devuelve true
 // el método estático de Seguridad
 console.log(Seguridad.mostrarTipoAcceso());*/
 
+
+// BOTON INVESTIGAR: Consultar la información del científico
+botonInvestigar.addEventListener("click", function() {
+
+    informacion.textContent =
+        cientifico.mostrarInformacion() + "\n\n" + Seguridad.mostrarTipoAcceso() + "\n\n" + "El sistema necesita un código de seguridad para abrir la puerta.";
+    
+
+});
+
+
+// BOTON COMPROBAR: Verificar el código de seguridad
+botonComprobar.addEventListener("click", function() {
+
+    // Obtenemos el código introducido por el jugador
+    const respuesta = codigo.value.toUpperCase();
+
+    // Comprobamos que el jugador ha escrito algo
+    if (respuesta === "") {
+
+        resultado.textContent = "Debes introducir el código de seguridad.";
+
+    } else if (seguridad.comprobarCodigo(respuesta)) {
+
+        resultado.textContent = "¡ENHORABUENA! Has desbloqueado la puerta y has escapado del laboratorio.";
+
+    } else {
+
+        resultado.textContent = "Código incorrecto. La puerta continúa bloqueada.";
+
+    }
+
+});
+
+
