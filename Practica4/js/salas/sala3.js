@@ -18,7 +18,7 @@ const codigo = document.getElementById("codigo");
 const cientifico = new Cientifico("Victor", 45, 3);
 
 // Creamos un objeto de la clase Seguridad
-const seguridad = new Seguridad("Victor", 45, 3, "LABORATORIO");
+const seguridad = new Seguridad("Victor", 45, 3, "LABORATORIO"); // El código de seguridad es "LABORATORIO"
 
 /*COMPROBACIONES
 // que Seguridad hereda de Cientifico
@@ -44,7 +44,7 @@ botonInvestigar.addEventListener("click", function() {
 });
 
 
-// BOTON COMPROBAR: Verificar el código de seguridad (Codigo=LABORATORIO)
+// BOTON COMPROBAR: Verificar el código de seguridad 
 botonComprobar.addEventListener("click", function() {
 
     // Obtenemos el código introducido por el jugador
