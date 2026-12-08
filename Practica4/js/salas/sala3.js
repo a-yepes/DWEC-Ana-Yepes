@@ -41,7 +41,7 @@ botonInvestigar.addEventListener("click", function() {
 });
 
 
-// BOTON COMPROBAR: Verificar el código de seguridad
+// BOTON COMPROBAR: Verificar el código de seguridad (Codigo=LABORATORIO)
 botonComprobar.addEventListener("click", function() {
 
     // Obtenemos el código introducido por el jugador

@@ -120,17 +120,23 @@ botonBuscar.addEventListener("click", function() {
 botonComprobar.addEventListener("click", function() {
 
     // Cogemos el codigo introducido por el jugador
-    const respuesta = codigo.value.trim();
+    const respuesta = codigo.value;
 
     // Comprobamos que ha escrito algo
     if (respuesta === "") {
         resultado.textContent = "Debes introducir un código.";
+         // Ocultamos el botón de siguiente sala
+        botonSiguienteSala.style.display = "none";
 
     } else if (respuesta === codigoCorrecto) {
         resultado.textContent = "¡Correcto! Has desbloqueado el ordenador. Puedes pasar a la siguiente sala.";
+         // Mostramos el botón para pasar a la siguiente sala
+        botonSiguienteSala.style.display = "inline";
 
     } else {
         resultado.textContent = "Código incorrecto. Sigue investigando las pistas.";
+         // Ocultamos el botón de siguiente sala
+        botonSiguienteSala.style.display = "none";
 
     }
 
