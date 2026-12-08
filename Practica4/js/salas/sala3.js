@@ -35,9 +35,12 @@ console.log(Seguridad.mostrarTipoAcceso());*/
 botonInvestigar.addEventListener("click", function() {
 
     informacion.textContent =
-        cientifico.mostrarInformacion() + "\n\n" + Seguridad.mostrarTipoAcceso() + "\n\n" + "El sistema necesita un código de seguridad para abrir la puerta.";
-    
+        cientifico.mostrarInformacion() + "\n\n" +
+        Seguridad.mostrarTipoAcceso() + "\n\n" +
+        "El sistema necesita un código de seguridad para abrir la puerta.\n\n" +
 
+        // Pista para descubrir el código secreto
+        "PISTA: Es el lugar donde Victor realiza sus experimentos.";
 });
 
 
@@ -52,9 +55,9 @@ botonComprobar.addEventListener("click", function() {
 
         resultado.textContent = "Debes introducir el código de seguridad.";
 
-    } else if (seguridad.comprobarCodigo(respuesta)) {
+    } else if (seguridad.comprobarCodigo(respuesta) && Cientifico.comprobarAcceso(3)) {
 
-        resultado.textContent = "¡ENHORABUENA! Has desbloqueado la puerta y has escapado del laboratorio.";
+    resultado.textContent = "¡ENHORABUENA! Has desbloqueado la puerta y has escapado del laboratorio.";
 
     } else {
 
